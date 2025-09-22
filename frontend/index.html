@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            min-height: 100vh;
+        }
+
+        .header {
+            background: white;
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: rgba(25,170,129,1);
+        }
+
+        .logo img {
+            height: 100px;
+            width: auto;
+            margin-right: 0.5rem;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .calculator-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border: 3px solid rgba(25,170,129,0.2);
+        }
+
+        .title {
+            text-align: center;
+            color: rgba(25,170,129,1);
+            font-size: 2.2rem;
+            font-weight: bold;
+            margin-bottom: 2rem;
+        }
+
+        .input-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #333;
+            font-weight: 500;
+            font-size: 1.1rem;
+        }
+
+        #expression {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid rgba(25,170,129,0.3);
+            border-radius: 12px;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            background: #f8f9fa;
+        }
+
+        #expression:focus {
+            outline: none;
+            border-color: rgba(25,170,129,1);
+            background: white;
+            box-shadow: 0 0 0 3px rgba(25,170,129,0.2);
+        }
+
+        .button-group {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        button {
+            flex: 1;
+            padding: 1rem;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        #calculateBtn {
+            background: rgba(25,170,129,1);
+            color: white;
+        }
+
+        #calculateBtn:hover {
+            background: rgba(25,170,129,0.9);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(25,170,129,0.3);
+        }
+
+        #clearBtn {
+            background: #6c757d;
+            color: white;
+        }
+
+        #clearBtn:hover {
+            background: #5a6268;
+            transform: translateY(-2px);
+        }
+
+        .result-section {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 1.5rem;
+            border-left: 4px solid rgba(25,170,129,1);
+        }
+
+        .result-label {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        #result {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: rgba(25,170,129,1);
+            min-height: 2.5rem;
+            word-break: break-all;
+        }
+
+        .error {
+            color: #dc3545;
+            background-color: #f8d7da;
+            border-color: #f5c6cb;
+        }
+
+        .loading {
+            opacity: 0.7;
+            pointer-events: none;
+        }
+
+        .examples {
+            margin-top: 2rem;
+            padding: 1rem;
+            background: rgba(25,170,129,0.1);
+            border-radius: 12px;
+        }
+
+        .examples h3 {
+            color: rgba(25,170,129,1);
+            margin-bottom: 0.5rem;
+        }
+
+        .examples p {
+            color: #666;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+            
+            .calculator-card {
+                padding: 1.5rem;
+            }
+            
+            .button-group {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="logo">
+            <img src="HPE-CDS.jpg" alt="HPE-CDS Logo">
+            CalcApp
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="calculator-card">
+            <h1 class="title">Calculadora</h1>
+            
+            <div class="input-group">
+                <label for="expression">Ingresa tu expresión matemática:</label>
+                <input type="text" id="expression" placeholder="Ej: 2 + 3 * 4" autocomplete="off">
+            </div>
+
+            <div class="button-group">
+                <button id="calculateBtn" type="button">Calcular</button>
+                <button id="clearBtn" type="button">Limpiar</button>
+            </div>
+
+            <div class="result-section">
+                <div class="result-label">Resultado:</div>
+                <div id="result">-</div>
+            </div>
+
+            <div class="examples">
+                <h3>Ejemplos:</h3>
+                <p>• Operaciones básicas: 10 + 5, 20 - 8, 6 * 7, 15 / 3</p>
+                <p>• Con paréntesis: (2 + 3) * 4, 10 / (2 + 3)</p>
+                <p>• Decimales: 3.14 * 2, 7.5 + 2.3</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const expressionInput = document.getElementById('expression');
+        const calculateBtn = document.getElementById('calculateBtn');
+        const clearBtn = document.getElementById('clearBtn');
+        const resultDiv = document.getElementById('result');
+        const calculatorCard = document.querySelector('.calculator-card');
+
+        async function calculate() {
+            const expression = expressionInput.value.trim();
+            
+            if (!expression) {
+                showError('Por favor, ingresa una expresión matemática');
+                return;
+            }
+
+            // Mostrar estado de carga
+            calculatorCard.classList.add('loading');
+            resultDiv.textContent = 'Calculando...';
+            resultDiv.className = '';
+
+            try {
+                const response = await fetch('http://localhost:5000/calculate', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ expression: expression })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    resultDiv.textContent = data.result;
+                    resultDiv.className = '';
+                } else {
+                    showError(data.error || 'Error desconocido');
+                }
+            } catch (error) {
+                showError('Error de conexión. Verifica que el servidor esté ejecutándose.');
+                console.error('Error:', error);
+            } finally {
+                calculatorCard.classList.remove('loading');
+            }
+        }
+
+        function showError(message) {
+            resultDiv.textContent = message;
+            resultDiv.className = 'error';
+        }
+
+        function clearCalculator() {
+            expressionInput.value = '';
+            resultDiv.textContent = '-';
+            resultDiv.className = '';
+            expressionInput.focus();
+        }
+
+        // Event listeners
+        calculateBtn.addEventListener('click', calculate);
+        clearBtn.addEventListener('click', clearCalculator);
+
+        // Permitir calcular con Enter
+        expressionInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                calculate();
+            }
+        });
+
+        // Focus inicial
+        expressionInput.focus();
+    </script>
+</body>
+</html>
